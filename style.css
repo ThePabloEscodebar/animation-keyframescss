@@ -1,0 +1,140 @@
+/* * - обращение ко всем тэгам, убираем все отступы и границы */
+*{                                
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+/*изменение подсчета ширины блока*/
+*,*::before,*::after{               
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;   /* изменяет алгорит рассчета, меняет стандартный рассчет на более удобный, влючая в себя значение полей границ, но не внешних отступов */
+}
+/* убираем линии обводки у браузеров */
+:focus,:active{outline: none;}    
+a:focus,a:active{outline: none;}
+/* добавление блочного значения  */
+nav,footer,header,aside{display: block;}    
+/* уравнивают поведение шрифтов и элементов для разных браузеров, запрещают увеличение шрифтом самовольно */
+html, body{                         
+    height: 100%;
+    width: 100%;
+    font-size: 100%;
+    line-height: 1;
+    font-size: 14px;
+    -ms-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+/* наследование семейства шрифтов  */
+input,button,textarea{font-family: inherit;} 
+/*  убирает особенности браузеров */
+input::-ms-clear{display: none;}         /* убирает крестик exploer  */
+button{cursor: pointer;}                 /* убирают лишние отступы firefox */
+button::-moz-focus-inner{padding: 0;border: 0;}
+a, a:visited{text-decoration: none;}
+a:hover{text-decoration: none;}
+ul li{list-style: none;}
+img{vertical-align: top;}
+/* обнуление заголовков */
+h1,h2,h3,h4,h5,h6{font-size: inherit;font-weight: 400;}
+/*--------------------------------------------------------------------------*/
+
+body{
+	font-family: Arial, Helvetica, sans-serif;
+	/* min-width: 1200px; */
+	background-color: #000;
+}
+
+.content{
+	padding: 50px;
+}
+
+.content__circle{
+	width: 100px;
+	height: 100px;
+	background-color: #fff;
+	border-radius: 50%;
+	position: relative;
+	left: 0;
+	/* определяет список применяем к элементу анимаций, приоритет будет к последнему регистру,
+	можно указывать несколько, нельзя использовать в наименовании none, только если полностью
+	отключить анимации, имя рекомендуется писать отображающее суть, можно через дефис */
+	/* animation-name: white-circle; */ /* связываем это селектр с кадрами*/
+	/* отвечает за продолжительность анимаций, указываем время за которое проигрываются кадры,
+	можно указывать несколько значений*/
+	/* animation-duration: 2.5s; */
+	/* задает сценарий развития анимаций между ключевыми кадрами, можно задавать сразу несколько */
+	/* animation-timing-function: linear; */
+	/* отвечает за количество повторов ключевых кадров, можно задать несколько значений 
+	в стандарте 1*/
+	/* animation-iteration-count: infinite; */ /* бесконечное кол.во проигрываний */
+	/* определяет тип и направление проигрывания кадров, в стандарте normal */
+	/* animation-direction: alternate; */ /* каждый четный проход проигрывается в обратную сторону
+	alternate-reverse или reverse каждый нечетный проход будет проигрываться задом на перед */
+	/* позволяет запускать или останавливать анимацию по определенному событию
+	в стандарте running */
+	/* animation-play-state: running; */
+	/* отвечает за длительность задержки перед началом анимации, можно несколько, можно открица
+	тельные значения */
+	/* animation-delay: 0.5s; */
+	/* определяет какие значения анимированных свойств применятся кобъекту после завершения анимации
+	в стандарте none, можно несколько*/
+	/* animation-fill-mode: forwards; */
+	/*animation-name, animation-duration, animation-timing-function, animation-iteration-count
+	animation-direction, animation-play-state, animation-delay, animation-fill-mode */
+	animation: white-circle 2.5s linear infinite alternate 0s forwards, red-circle 5s ease infinite alternate 0s forwards;
+}
+
+.content:hover .content__circle{
+	/* позволяет запускать или останавливать анимацию по определенному событию
+	в стандарте running */
+	animation-play-state: paused;	/* останавливает проигрывание, none - сбрасывает проигрывание */
+}
+
+/* Записываются ключевые кадры  */
+@keyframes white-circle{		
+	0%{ /* from, начальные параметны, css свойста */
+		left: 0;
+	}
+	25%{
+		background-color: aqua;
+		border-radius: 0px;
+	}
+	50%{
+		left: 500px;
+		border-radius: 50%;
+		background-color: purple;
+	}
+	75%{
+		border-radius: 0%;
+		background-color: red;
+	}
+	100%{   /* to, конечные параметры, css свойства к которым хотим прийти */
+		left: 0;
+		border-radius: 50%;
+	}
+}
+
+@keyframes red-circle{		
+	0%{ /* from, начальные параметны, css свойста */
+		left: 0;
+	}
+	25%{
+		background-color: red;
+		border-radius: 0px;
+	}
+	50%{
+		left: 500px;
+		border-radius: 50%;
+		background-color: brown;
+	}
+	75%{
+		border-radius: 0%;
+		background-color: red;
+	}
+	100%{   /* to, конечные параметры, css свойства к которым хотим прийти */
+		left: 0;
+		border-radius: 50%;
+	}
+}
